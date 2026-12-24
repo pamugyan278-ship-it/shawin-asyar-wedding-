@@ -186,17 +186,7 @@ document.addEventListener("click", makeFlowers);
 </style>
 
 <script>
-function makeFlowers() {
-  const flowers = ["🤍", "🌼", "✿", "✨"];
-  for (let i = 0; i < 45; i++) {
-    const flower = document.createElement("span");
-    flower.className = "flower";
-    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-    flower.style.left = Math.random() * 100 + "vw";
-    flower.style.fontSize = (15 + Math.random() * 18) + "px";
-    flower.style.animationDuration = (4 + Math.random() * 5) + "s";
-    document.body.appendChild(flower);
-    setTimeout(() => flower.remove(), 9000);
+
   }
 }
 </script>
