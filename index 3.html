@@ -156,53 +156,36 @@ button{
 </div>
 
 <script>
-
 function makeFlowers(){
+  const symbols = ['🌸','🌼','✿','✨','🌺'];
 
- const symbols=['❀','✿','✧','✨','✽'];
+  for(let i=0; i<100; i++){
+    const f = document.createElement('span');
+    f.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
 
- for(let i=0;i<55;i++){
+    f.style.position = 'fixed';
+    f.style.left = Math.random()*100 + 'vw';
+    f.style.top = '-50px';
+    f.style.fontSize = (20+Math.random()*20) + 'px';
+    f.style.zIndex = '99999';
+    f.style.pointerEvents = 'none';
+    f.style.animation = 'flowerFall ' + (3+Math.random()*4) + 's linear forwards';
 
-  const f=document.createElement('div');
-
-  f.className='petal';
-
-  f.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-
-  f.style.left=Math.random()*100+'vw';
-
-  f.style.color=Math.random()>.5?'#c6a15b':'#fff';
-
-  f.style.fontSize=(16+Math.random()*20)+'px';
-
-  f.style.animationDuration=(3+Math.random()*4)+'s';
-
-  document.body.appendChild(f);
-
-  setTimeout(()=>f.remove(),7500);
-
- }
-
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),7500);
+  }
 }
 
 function openInvite(){
-
- document.getElementById('env').classList.add('open');
-
- document.getElementById('card').classList.add('show');
-
- makeFlowers();
-
+  document.getElementById('env').classList.add('open');
+  document.getElementById('card').classList.add('show');
+  makeFlowers();
 }
 
 function resetInvite(){
-
- document.getElementById('env').classList.remove('open');
-
- document.getElementById('card').classList.remove('show');
-
+  document.getElementById('env').classList.remove('open');
+  document.getElementById('card').classList.remove('show');
 }
-
 </script>
 
 </body>
