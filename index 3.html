@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بانگێشتی هاوسەرگیری | شەوین و ئەسیار</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box}
+:root{--gold:#b38a45;--deep:#765b35;--cream:#fffaf0}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#fffdf8,#eee1c9);font-family:'Noto Naskh Arabic',serif;color:#604b32;display:grid;place-items:center;overflow-x:hidden}
+.wrap{width:min(94vw,520px);padding:26px 12px 40px;text-align:center}
+.hint{font-size:15px;color:#8c7148;margin:0 0 16px}
+.envelope-area{height:290px;display:grid;place-items:center;perspective:1000px;cursor:pointer;position:relative}
+.envelope{width:min(86vw,390px);height:230px;position:relative;filter:drop-shadow(0 15px 16px #70542b33);transition:transform .6s}
+.env-back{position:absolute;inset:0;background:linear-gradient(145deg,#f7e9ca,#e8d3a8);border:1px solid #c9a66a;border-radius:8px}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f2dfb8,#e6c995);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:8px}
+.flap{position:absolute;inset:0 0 auto;height:66%;background:linear-gradient(160deg,#fff0ce,#d8b779);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;z-index:4;backface-visibility:hidden}
+.seal{position:absolute;z-index:5;left:50%;top:54%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9e7b9,#a87b36);border:2px solid #fff0cb;color:white;display:grid;place-items:center;font-size:24px;box-shadow:0 3px 8px #6d4b1f55;transition:opacity .4s}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+.envelope.open{transform:translateY(8px)}
+.card{position:relative;margin:-14px auto 0;width:min(88vw,390px);min-height:0;max-height:0;overflow:hidden;opacity:0;transform:translateY(18px) scale(.96);transition:max-height 1s ease,opacity .8s ease,transform .8s ease;padding:0 22px;background:linear-gradient(135deg,#fffdf7,#f8edd8);border:1px solid #c8a66b;box-shadow:0 14px 32px #75582b24;border-radius:5px}
+.card.show{max-height:850px;min-height:570px;opacity:1;transform:translateY(0) scale(1);padding:28px 22px 24px}
+.frame{border:1px solid #d4b77e;outline:1px solid #ead9b7;outline-offset:5px;min-height:510px;padding:20px 12px;position:relative}
+.flowers{font-size:27px;letter-spacing:5px;color:#b38a45;margin-bottom:5px}
+.bism{font-size:19px;color:#8b6938}
+.verse{font-size:13px;line-height:2;color:#6e5b43;margin:8px auto 14px;max-width:300px}
+.rule{color:#b38a45;letter-spacing:5px;margin:8px 0}
+.intro{font-size:15px;line-height:2;margin:8px 0}
+.names{font-size:33px;font-weight:700;color:#8a6533;line-height:1.8;margin:7px 0}
+.details{display:grid;gap:7px;margin:15px auto 12px;font-size:15px}
+.details span{color:#a17a3f;margin-left:7px}
+.footer{font-size:14px;color:#8a704c;margin-top:12px}
+button{font:inherit;border:1px solid #b9955c;background:#fff9ed;color:#806238;padding:9px 22px;border-radius:30px;margin-top:18px;cursor:pointer}
+button:active{transform:scale(.98)}
+@media(max-width:390px){.card.show{min-height:590px}.frame{min-height:530px}.names{font-size:29px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="hint" id="hint">بۆ کردنەوەی بانگێشتەکە، پاکەتەکە بکەوە ❤️</p>
+<div class="envelope-area" id="openArea" role="button" tabindex="0" aria-label="کردنەوەی بانگێشت">
+ <div class="envelope" id="env">
+  <div class="env-back"></div><div class="flap"></div><div class="env-front"></div>
+  <div class="seal">♥</div>
+ </div>
+</div>
+<section class="card" id="card" aria-live="polite">
+ <div class="frame">
+  <div class="flowers">❀ ✿ ❀</div>
+  <div class="bism">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  <div class="verse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div>
+  <div class="rule">❧ ── ♡ ── ❧</div>
+  <p class="intro">بەڕێزتان بانگێشت دەکەین<br>بۆ ئەوەی ببنە میوانی دڵخۆشیمان<br>لە ئاهەنگی هاوسەرگیریمان</p>
+  <div class="rule">✧ ❀ ✧</div>
+  <div class="names">شەوین &amp; ئەسیار</div>
+  <div class="rule">❧ ── ♡ ── ❧</div>
+  <div class="details">
+   <div><span>✦</span> ڕۆژ: ٢٩ / ١ / ٢٠٢٧</div>
+   <div><span>✦</span> کات: ٧ی ئێوارە</div>
+   <div><span>✦</span> شوێن: هۆڵی دەریا</div>
+  </div>
+  <div class="footer">بوونتان مایەی خۆشحاڵیمانە 🌸</div>
+  <div class="flowers" style="margin-top:13px">❀ ✿ ❀</div>
+ </div>
+</section>
+<button id="again" hidden>دووبارە کردنەوەی پاکەت</button>
+</main>
+<script>
+const env=document.getElementById('env'),card=document.getElementById('card'),hint=document.getElementById('hint'),again=document.getElementById('again');
+function openInvite(){if(env.classList.contains('open'))return;env.classList.add('open');hint.textContent='بانگێشتەکەت بەخێربێت ❤️';setTimeout(()=>{card.classList.add('show');again.hidden=false;},450);}
+document.getElementById('openArea').addEventListener('click',openInvite);
+document.getElementById('openArea').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});
+again.addEventListener('click',()=>{card.classList.remove('show');env.classList.remove('open');again.hidden=true;hint.textContent='بۆ کردنەوەی بانگێشتەکە، پاکەتەکە بکەوە ❤️';});
+</script>
+</body></html>
