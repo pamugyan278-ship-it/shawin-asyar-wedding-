@@ -62,6 +62,32 @@ button{
 }
 @keyframes flowerFall{
  to{transform:translateY(110vh) rotate(650deg);opacity:0}
+}.countdown{
+ background:#fffdf8;
+ border:2px solid #d5b779;
+ border-radius:15px;
+ padding:18px;
+ margin:20px auto;
+ max-width:350px;
+ box-shadow:0 5px 20px #bba77b55;
+}
+.countdown h2{
+ color:#b18a4b;
+ font-size:20px;
+}
+#timer{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
+ color:#98733d;
+ font-size:16px;
+}
+#timer span{
+ background:#f4e7d2;
+ border-radius:10px;
+ padding:10px;
+ font-weight:bold;
 }
 </style>
 </head>
@@ -123,7 +149,28 @@ function openInvite(){
 function resetInvite(){
  document.getElementById('env').classList.remove('open');
  document.getElementById('card').classList.remove('show');
+}function updateCountdown(){
+ const target = new Date('2027-01-29T19:00:00+03:00').getTime();
+ const now = Date.now();
+ let distance = target - now;
+
+ if(distance < 0) distance = 0;
+
+ document.getElementById('days').textContent =
+ Math.floor(distance / (1000*60*60*24));
+
+ document.getElementById('hours').textContent =
+ Math.floor((distance / (1000*60*60)) % 24);
+
+ document.getElementById('minutes').textContent =
+ Math.floor((distance / (1000*60)) % 60);
+
+ document.getElementById('seconds').textContent =
+ Math.floor((distance / 1000) % 60);
 }
+
+updateCountdown();
+setInterval(updateCountdown,1000);
 </script>
 </body>
 </html>
