@@ -147,14 +147,25 @@ function openInvite(){
  document.getElementById('card').classList.add('show');
  makeFlowers();
 }
-
-function resetInvite(){
- document.getElementById('env').classList.remove('open');
- document.getElementById('card').classList.remove('show');
-}function updateCountdown(){
+function updateCountdown(){
  const target = new Date('2027-01-29T19:00:00+03:00').getTime();
  const now = Date.now();
  let distance = target - now;
+
+ if(distance < 0) distance = 0;
+
+ document.getElementById('days').textContent = Math.floor(distance / 86400000);
+ document.getElementById('hours').textContent = Math.floor((distance / 3600000) % 24);
+ document.getElementById('minutes').textContent = Math.floor((distance / 60000) % 60);
+ document.getElementById('seconds').textContent = Math.floor((distance / 1000) % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+function resetInvite(){
+ document.getElementById('env').classList.remove('open');
+ document.getElementById('card').classList.remove('show');
+
 
  if(distance < 0) distance = 0;
 
