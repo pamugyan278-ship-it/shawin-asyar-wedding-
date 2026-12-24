@@ -1,1 +1,122 @@
 
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شەوین و ئەسیار</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;background:linear-gradient(135deg,#fffaf0,#f4e7d2);
+ font-family:Tahoma,sans-serif;color:#98733d;
+ overflow-x:hidden;
+}
+.wrap{padding:25px}
+h1{font-size:32px;color:#b18a4b}
+p{line-height:2;font-size:18px}
+.envelope{
+ width:260px;height:170px;background:#e8d5b5;
+ margin:35px auto;position:relative;cursor:pointer;
+ border-radius:5px;box-shadow:0 8px 25px #bba77b66;
+}
+.envelope:before{
+ content:"";position:absolute;top:0;left:0;
+ width:0;height:0;
+ border-left:130px solid transparent;
+ border-right:130px solid transparent;
+ border-top:100px solid #d5bd94;
+ transform-origin:top;
+ transition:transform .8s;z-index:2;
+}
+.envelope.open:before{transform:rotateX(180deg)}
+.seal{
+ position:absolute;top:75px;left:105px;z-index:3;
+ background:#b38a4a;color:white;border-radius:50%;
+ width:50px;height:50px;
+ display:grid;place-items:center;
+}
+.card{
+ display:none;background:#fffdf8;padding:25px;
+ border:2px solid #d5b779;border-radius:15px;
+ box-shadow:0 5px 25px #bba77b55;
+ max-width:350px;margin:auto;
+}
+.card.show{display:block;animation:appear 1s}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:none}
+}
+button{
+ background:#b38a4a;color:white;border:0;
+ border-radius:20px;padding:12px 25px;
+ font-size:16px;margin:12px;cursor:pointer;
+}
+.flower{
+ position:fixed;top:-50px;z-index:99999;
+ pointer-events:none;
+ animation:flowerFall linear forwards;
+ text-shadow:0 1px 5px #b38a4a;
+}
+@keyframes flowerFall{
+ to{transform:translateY(110vh) rotate(650deg);opacity:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>💍 شەوین & ئەسیار 💍</h1>
+<p>بە خۆشحاڵییەوە بانگهێشتتان دەکەین بۆ ئاهەنگی هاوسەرگیریمان</p>
+
+<div class="envelope" id="env" onclick="openInvite()">
+<div class="seal">♥</div>
+</div>
+
+<p>کلیک لەسەر نامەکە بکە بۆ کردنەوەی بانگهێشتەکە 🌸</p>
+
+<div class="card" id="card">
+<h1>شەوین & ئەسیار</h1>
+<p>بە هیوای بەختەوەری و خۆشی، بەشداری ئاهەنگی هاوسەرگیریمان بن.</p>
+<p>📅 ٢٩ / ١ / ٢٠٢٧</p>
+<p>🗓 هەینی</p>
+<p>🕖 ٧ی ئێوارە</p>
+<p>📍 هۆڵی دەریا</p>
+<h2>چاوەڕێتانین 🤍</h2>
+<button onclick="resetInvite()">گەڕانەوە</button>
+</div>
+
+</div>
+
+<script>
+function makeFlowers(){
+ const symbols=['🌸','🌼','✿','✨','🌺','❀'];
+
+ for(let i=0;i<100;i++){
+  const f=document.createElement('span');
+  f.className='flower';
+  f.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  f.style.left=Math.random()*100+'vw';
+  f.style.fontSize=(20+Math.random()*20)+'px';
+  f.style.animationDuration=(3+Math.random()*4)+'s';
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),7500);
+ }
+}
+
+function openInvite(){
+ document.getElementById('env').classList.add('open');
+ document.getElementById('card').classList.add('show');
+ makeFlowers();
+}
+
+function resetInvite(){
+ document.getElementById('env').classList.remove('open');
+ document.getElementById('card').classList.remove('show');
+}
+</script>
+</body>
+</html>
+
