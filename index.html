@@ -129,13 +129,33 @@ button{
 <p>📍 هۆڵی دەریا</p>
 
 <h2>چاوەڕێتانین 🤍</h2>
-
+<div class="countdown">
+<h2>💍 ماوە بۆ ئاهەنگەکەمان 💍</h2>
+<div id="timer">
+<span id="days">0</span> ڕۆژ
+<span id="hours">0</span> کاتژمێر
+<span id="minutes">0</span> خولەک
+<span id="seconds">0</span> چرکە
+</div>
+</div>
 <button onclick="resetInvite()">گەڕانەوە</button>
 
 </div>
 
 </div>
+function updateCountdown(){
+ const target = new Date('2027-01-29T19:00:00+03:00').getTime();
+ let distance = target - Date.now();
+ if(distance < 0) distance = 0;
 
+ document.getElementById('days').textContent = Math.floor(distance / 86400000);
+ document.getElementById('hours').textContent = Math.floor(distance / 3600000) % 24;
+ document.getElementById('minutes').textContent = Math.floor(distance / 60000) % 60;
+ document.getElementById('seconds').textContent = Math.floor(distance / 1000) % 60;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 <script>
 
 function makeFlowers(){
